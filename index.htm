@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ليالي رمضان</title>
+
+<style>
+
+body{
+font-family:tahoma;
+margin:0;
+background:linear-gradient(135deg,#ffd6f0,#bffaff);
+text-align:center;
+}
+
+header{
+background:#ff8cc6;
+color:white;
+padding:20px;
+font-size:28px;
+}
+
+.decor{
+font-size:28px;
+margin:10px;
+}
+
+.container{
+padding:20px;
+}
+
+.box{
+background:white;
+margin:15px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+button{
+padding:10px 15px;
+margin:5px;
+border:none;
+border-radius:10px;
+background:#ff8cc6;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+button:hover{
+background:#ff5fad;
+}
+
+.count{
+font-size:22px;
+margin:10px;
+}
+
+.theme2{
+background:linear-gradient(135deg,#d8fff7,#ffd6f0);
+}
+
+.theme3{
+background:linear-gradient(135deg,#fff1b8,#ffc0cb);
+}
+
+footer{
+position:fixed;
+bottom:0;
+left:0;
+color:#ff0000;
+padding:10px;
+font-weight:bold;
+}
+
+.quote{
+font-size:18px;
+color:#444;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+🎀 ليالي رمضان 🎀
+</header>
+
+<div class="decor">
+🎀 🍓 🐝 🧸 🥥 🤎 💗
+</div>
+
+<div class="container">
+
+<div class="box">
+
+<h2>🕌 عداد الصلاة</h2>
+
+<div class="count" id="prayCount">
+0 / 25 صلاة
+</div>
+
+<button onclick="addPrayer()">صليت ركعتين</button>
+
+<button onclick="resetPrayer()">تصفير</button>
+
+</div>
+
+
+<div class="box">
+
+<h2>📖 سورة الإخلاص</h2>
+
+<div class="count" id="ikhlasCount">
+0 / 100
+</div>
+
+<button onclick="addIkhlas()">قرأت الإخلاص</button>
+
+<button onclick="resetIkhlas()">تصفير</button>
+
+</div>
+
+
+<div class="box">
+
+<h2>📖 سورة الكوثر</h2>
+
+<div class="count" id="kawtharCount">
+0 / 100
+</div>
+
+<button onclick="addKawthar()">قرأت الكوثر</button>
+
+<button onclick="resetKawthar()">تصفير</button>
+
+</div>
+
+
+<div class="box">
+
+<h2>📿 التسبيح</h2>
+
+<div class="count" id="tasbeeh">
+0
+</div>
+
+<button onclick="addTasbeeh()">سبحان الله</button>
+
+<button onclick="resetTasbeeh()">تصفير</button>
+
+</div>
+
+
+<div class="box">
+
+<h2>📿 دعاء الجوشن</h2>
+
+<a href="https://www.duas.org/mobile/jawshan-kabir.html" target="_blank">
+<button>فتح الدعاء</button>
+</a>
+
+</div>
+
+
+<div class="box">
+
+<h2>🎨 تغيير الثيم</h2>
+
+<button onclick="theme1()">وردي</button>
+<button onclick="theme2()">فيروزي</button>
+<button onclick="theme3()">ذهبي</button>
+
+</div>
+
+
+<div class="box">
+
+<h2>💬 كلمات تحفيزية</h2>
+
+<div class="quote" id="quote">
+اضغط الزر
+</div>
+
+<button onclick="newQuote()">كلمة لطيفة</button>
+
+</div>
+
+
+<div class="box">
+
+<h2>💖 سؤال خاص</h2>
+
+<p>من هي حبيبة حسام؟</p>
+
+<button onclick="fatima()">فاطمه</button>
+
+<button onclick="sara()">سارة</button>
+
+<div id="loveAnswer" class="quote"></div>
+
+</div>
+
+</div>
+
+
+<footer>
+© من سيد حسام إلى فاطمة علي حبيبتي
+</footer>
+
+
+<audio id="click">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4c64f3c7a5.mp3">
+</audio>
+
+
+<script>
+
+var prayer=0
+var tasbeeh=0
+var ikhlas=0
+var kawthar=0
+
+function sound(){
+document.getElementById("click").play()
+}
+
+
+function addPrayer(){
+
+sound()
+
+if(prayer<25){
+prayer++
+document.getElementById("prayCount").innerText=
+prayer+" / 25 صلاة"
+}
+
+}
+
+function resetPrayer(){
+
+sound()
+
+prayer=0
+document.getElementById("prayCount").innerText=
+"0 / 25 صلاة"
+
+}
+
+
+function addIkhlas(){
+
+sound()
+
+if(ikhlas<100){
+ikhlas++
+document.getElementById("ikhlasCount").innerText=
+ikhlas+" / 100"
+}
+
+}
+
+function resetIkhlas(){
+
+sound()
+
+ikhlas=0
+document.getElementById("ikhlasCount").innerText="0 / 100"
+
+}
+
+
+function addKawthar(){
+
+sound()
+
+if(kawthar<100){
+kawthar++
+document.getElementById("kawtharCount").innerText=
+kawthar+" / 100"
+}
+
+}
+
+function resetKawthar(){
+
+sound()
+
+kawthar=0
+document.getElementById("kawtharCount").innerText="0 / 100"
+
+}
+
+
+function addTasbeeh(){
+
+sound()
+
+tasbeeh++
+document.getElementById("tasbeeh").innerText=tasbeeh
+
+}
+
+function resetTasbeeh(){
+
+sound()
+
+tasbeeh=0
+document.getElementById("tasbeeh").innerText=0
+
+}
+
+
+function theme1(){
+
+sound()
+
+document.body.className=""
+
+}
+
+function theme2(){
+
+sound()
+
+document.body.className="theme2"
+
+}
+
+function theme3(){
+
+sound()
+
+document.body.className="theme3"
+
+}
+
+
+var quotes=[
+
+"الله يرى تعبك ويكتبه نوراً",
+
+"كل ركعتين ترفعك درجة",
+
+"القلب الذي يذكر الله يزهر",
+
+"ابتسم فالطاعة جمال",
+
+"الدعاء سر بينك وبين السماء"
+
+]
+
+function newQuote(){
+
+sound()
+
+var r=Math.floor(Math.random()*quotes.length)
+
+document.getElementById("quote").innerText=
+quotes[r]
+
+}
+
+
+function fatima(){
+
+sound()
+
+document.getElementById("loveAnswer").innerHTML=
+
+"🌸 يا من فطمتِ حب قلبي من غيرك 🌸<br><br>"
++
+"💗 قلبي ملكك 💗<br>"
++
+"🧸 وروحي عبدك 🧸<br>"
++
+"🍓 يا فاطمة الجميلة 🍓"
+
+}
+
+
+function sara(){
+
+sound()
+
+document.getElementById("loveAnswer").innerHTML=
+
+"😂 لا لا!<br><br>"
++
+"🐝 سارة هربت من الحارة! 🐝"
+
+}
+
+</script>
+
+</body>
+</html>
